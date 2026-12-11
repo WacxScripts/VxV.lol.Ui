@@ -1,194 +1,129 @@
-# VxV UI Framework
+# VxV.lol UI
 
-A modular, dark-only, responsive Roblox Luau UI framework with a monochrome glass-inspired visual language.
+A dark-only, monochrome Lua UI library with animated windows, draggable headers, responsive sizing, tabs and interactive controls.
 
-> **Status:** Initial development release. The framework is designed for Roblox Studio and standard Roblox Luau APIs. It does not depend on executor-only APIs.
-
-## Features
-
-- Dark-only monochrome design system
-- Responsive desktop and touch layouts
-- Desktop keyboard toggle (`RightControl` by default)
-- Floating mobile launcher button
-- Modular windows, tabs, sections and controls
-- Buttons, toggles, sliders, dropdowns, text inputs and paragraphs
-- Notifications
-- Tween-based open, close, minimize and tab transitions
-- Cleanup utilities and configuration export/import
-- Rojo project configuration
-
-## Requirements
-
-- Roblox Studio
-- Luau
-- Optional: [Rojo](https://rojo.space/) for syncing the source tree into Studio
-
-## Install with Rojo
-
-1. Install Rojo.
-2. Clone or download this repository.
-3. Open a terminal in the repository folder.
-4. Run `rojo build -o VxV-UI.rbxm`.
-5. In Roblox Studio, use **Asset Manager → Bulk Import** or drag the generated model into the place.
-6. Move the `VxV` ModuleScript into `ReplicatedStorage`.
-7. Require it from a LocalScript.
-
-The included `default.project.json` maps `src/init.lua` to a ModuleScript named `VxV`.
+> **Release:** 2.0.0  
+> **Runtime:** Roblox client APIs. This bundle is intended for environments that expose the Roblox client UI APIs. Executor compatibility varies by executor and is not guaranteed.
 
 ## Quick start
 
 ```lua
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local VxV = require(ReplicatedStorage:WaitForChild("VxV"))
+local VxV = loadstring(game:HttpGet(
+    "https://raw.githubusercontent.com/WacxScripts/VxV.lol.Ui/main/dist/VxV.lua"
+))()
 
 local Window = VxV:CreateWindow({
     Title = "VxV.lol",
-    Subtitle = "Premium UI Framework",
-    ToggleKey = Enum.KeyCode.RightControl,
-    Responsive = true,
+    Subtitle = "DARK UI",
+    ToggleKey = Enum.KeyCode.RightShift,
 })
 
-local Main = Window:CreateTab({
-    Name = "Main",
-    Icon = "⌂",
+local Home = Window:CreateTab({Name = "Home", Icon = "⌂"})
+Home:CreateSection("Welcome")
+Home:CreateParagraph({
+    Title = "VxV interface",
+    Content = "Your dark interface is ready.",
 })
-
-Main:CreateSection("Getting started")
-
-Main:CreateParagraph({
-    Title = "Welcome",
-    Content = "Your VxV interface is ready.",
-})
-
-Main:CreateButton({
+Home:CreateButton({
     Name = "Test notification",
-    Description = "Displays a notification.",
+    Description = "Show an animated notification.",
     Callback = function()
-        VxV:Notify({
-            Title = "VxV UI",
-            Content = "Everything is working.",
+        Window:Notify({
+            Title = "VxV.lol",
+            Content = "The interface is working.",
             Duration = 3,
         })
     end,
 })
-
-Main:CreateToggle({
+Home:CreateToggle({
     Name = "Example toggle",
     Default = false,
     Callback = function(value)
         print("Toggle:", value)
     end,
 })
-
-Main:CreateSlider({
+Home:CreateSlider({
     Name = "Example slider",
     Min = 0,
     Max = 100,
-    Default = 35,
+    Default = 40,
     Callback = function(value)
         print("Slider:", value)
     end,
 })
-
-Main:CreateDropdown({
-    Name = "Choose an option",
-    Options = {"Alpha", "Beta", "Gamma"},
-    Default = "Alpha",
-    Callback = function(value)
-        print("Selected:", value)
-    end,
-})
-
-Main:CreateInput({
-    Name = "Text input",
-    Placeholder = "Type something...",
-    Callback = function(value)
-        print("Input:", value)
-    end,
-})
 ```
 
-## Mobile and desktop behavior
+## Features
 
-VxV checks `UserInputService.TouchEnabled` and `KeyboardEnabled`. Touch-first devices get a compact layout and a floating launcher near the top-right corner. Desktop users get the wider sidebar layout and can toggle the window with the configured key.
+- Dark monochrome palette: black, charcoal, white and neutral gray.
+- Rounded window shell, panels and controls.
+- Draggable title area for mouse and touch.
+- Animated open/close scale transition.
+- Minimize into a compact VxV restore pill; restore with one click/tap.
+- Desktop visibility toggle (RightShift by default).
+- Sidebar tabs with active-state transitions.
+- Scrollable pages and notifications.
+- Button, toggle, slider, dropdown, input, keybind, paragraph and section controls.
+- Existing VxV window and tab method naming retained for a simple migration.
 
-Device capabilities can overlap (for example, a touchscreen laptop). The framework uses a touch-first decision for the compact layout. You can override this with `DeviceMode = "Desktop"` or `"Mobile"` in `CreateWindow`.
+## Window API
 
-## API overview
+`VxV:CreateWindow(options)`
 
-### `VxV:CreateWindow(options)`
+| Option | Description |
+| --- | --- |
+| `Title` | Header title; defaults to VxV.lol |
+| `Subtitle` | Small header caption |
+| `ToggleKey` | Keyboard key for visibility; defaults to RightShift |
+| `Width` | Desktop window width |
+| `Height` | Desktop window height |
 
-Options:
-- `Title` (string)
-- `Subtitle` (string)
-- `ToggleKey` (`Enum.KeyCode`, default `RightControl`)
-- `Responsive` (boolean, default `true`)
-- `DeviceMode` (`"Auto"`, `"Desktop"` or `"Mobile"`)
-- `Size` (`UDim2`, optional)
-- `OnClose` (function, optional)
-
-Returns a window object.
-
-### Window methods
+The window object provides:
 
 - `Window:CreateTab({Name, Icon})`
 - `Window:Notify({Title, Content, Duration})`
 - `Window:Toggle()`
-- `Window:Open()`
-- `Window:Close()`
 - `Window:Minimize()`
+- `Window:Restore()`
+- `Window:SetKeybind(Enum.KeyCode.RightShift)`
 - `Window:Destroy()`
 
-### Tab methods
+## Tab controls
 
-- `Tab:CreateSection(title)`
-- `Tab:CreateButton(options)`
-- `Tab:CreateToggle(options)`
-- `Tab:CreateSlider(options)`
-- `Tab:CreateDropdown(options)`
-- `Tab:CreateInput(options)`
-- `Tab:CreateParagraph(options)`
+`Tab:CreateSection("SECTION NAME")`
 
-All interactive components accept a `Callback` function. Callbacks are protected with `pcall` so one user callback error does not break the UI event loop.
+`Tab:CreateParagraph({Title, Content})`
 
-## Customization
+`Tab:CreateButton({Name, Description, ButtonText, Callback})`
 
-VxV intentionally ships with one dark theme. You can adjust monochrome tokens in `src/Visual/Theme.lua`. Keep the palette black, charcoal, white and neutral gray to preserve the VxV visual identity.
+`Tab:CreateToggle({Name, Description, Default, Callback})`
+
+`Tab:CreateSlider({Name, Description, Min, Max, Default, Callback})`
+
+`Tab:CreateInput({Name, Description, Placeholder, Default, Callback})`
+
+`Tab:CreateDropdown({Name, Description, Options, Default, Callback})`
+
+`Tab:CreateKeybind({Name, Description, Default, Callback, OnPressed})`
+
+Callbacks receive the updated value where applicable. The keybind control's `Callback` receives the newly selected key; `OnPressed` runs when that key is pressed.
 
 ## Project structure
 
-```text
-src/
-  init.lua
-  Core/
-  Window/
-  Components/
-  Animation/
-  Visual/
-  Responsive/
-  Notifications/
-  Utilities/
-examples/
-docs/
-```
+- `src/` — modular source files
+- `dist/VxV.lua` — standalone release bundle
+- `examples/QuickTest.lua` — visible feature demo
+- `docs/` — usage documentation
 
-Each major subsystem is a separate ModuleScript. `dist/` is reserved for generated release artifacts; do not edit generated bundles by hand.
+The standalone distribution is the current release entry point. The source modules are being aligned with this release API; do not assume every source module has already been regenerated from the bundle.
 
-## Build and release workflow
+## Compatibility and safety
 
-1. Make changes in `src/`.
-2. Test in Roblox Studio.
-3. Update `CHANGELOG.md`.
-4. Build with Rojo: `rojo build -o dist/VxV-UI.rbxm`.
-5. Commit source and release artifact together when publishing a tagged release.
-
-## Security and compatibility
-
-- This project uses documented Roblox services and UI APIs.
-- It does not download or execute remote code.
-- It does not include executor-specific functions or bypasses.
-- Never run code from an unknown URL without reviewing the source.
-- For production experiences, validate gameplay actions on the server. UI callbacks are client-side and are not a security boundary.
+- Uses Roblox client services and UI instances.
+- Executor environments differ; support for `gethui`, `CoreGui`, remote HTTP and `loadstring` depends on the host.
+- No executor can be guaranteed compatible without testing on that exact version.
+- Do not use this library to bypass game rules or interfere with other players.
+- UI callbacks run client-side. They are not a security boundary for game logic.
 
 ## License
 
