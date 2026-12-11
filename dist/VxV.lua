@@ -131,7 +131,16 @@ function VxV:CreateWindow(options)
         Size = UDim2.new(1, 0, 0, 62),
         BackgroundColor3 = C.panel,
         BorderSizePixel = 0,
+        ClipsDescendants = true,
     }, root)
+    round(top, 14)
+    make("Frame", {
+        Name = "TopbarBottomFill",
+        Position = UDim2.new(0, 0, 1, -15),
+        Size = UDim2.new(1, 0, 0, 15),
+        BackgroundColor3 = C.panel,
+        BorderSizePixel = 0,
+    }, top)
     make("Frame", {
         Position = UDim2.new(0, 0, 1, -1),
         Size = UDim2.new(1, 0, 0, 1),
@@ -222,7 +231,7 @@ function VxV:CreateWindow(options)
         BackgroundTransparency = 1,
     }, root)
 
-    local sidebarWidth = touchMode and 104 or 158
+    local sidebarWidth = touchMode and 118 or 166
     local sidebar = make("Frame", {
         Size = UDim2.new(0, sidebarWidth, 1, 0),
         BackgroundColor3 = C.panel,
@@ -456,18 +465,25 @@ function VxV:CreateWindow(options)
         local tab = {Name = tabOptions.Name or "Tab"}
         tab.Page = makePage()
         tab.Button = make("TextButton", {
-            Size = UDim2.new(1, 0, 0, 38),
+            Size = UDim2.new(1, 0, 0, 40),
             BackgroundColor3 = C.panel,
             BorderSizePixel = 0,
-            Text = (tabOptions.Icon and (tostring(tabOptions.Icon) .. "   ") or "") .. tab.Name,
+            Text = "",
             TextColor3 = C.muted,
             Font = Enum.Font.GothamSemibold,
             TextSize = 11,
             TextXAlignment = Enum.TextXAlignment.Left,
             AutoButtonColor = false,
+            ClipsDescendants = true,
         }, tabList)
-        round(tab.Button, 8)
-        local pad = make("UIPadding", {PaddingLeft = UDim.new(0, 11)}, tab.Button)
+        round(tab.Button, 9)
+        local iconLabel = text(tab.Button, tabOptions.Icon or "•", 13, C.muted, Enum.Font.GothamBold)
+        iconLabel.Position = UDim2.fromOffset(11, 0)
+        iconLabel.Size = UDim2.fromOffset(18, 40)
+        iconLabel.TextXAlignment = Enum.TextXAlignment.Center
+        local nameLabel = text(tab.Button, tab.Name, 11, C.muted, Enum.Font.GothamSemibold)
+        nameLabel.Position = UDim2.fromOffset(36, 0)
+        nameLabel.Size = UDim2.new(1, -42, 1, 0)
         tab.Indicator = make("Frame", {
             Position = UDim2.new(0, 0, 0.22, 0),
             Size = UDim2.new(0, 3, 0.56, 0),
