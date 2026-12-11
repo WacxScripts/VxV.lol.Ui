@@ -1,0 +1,9 @@
+{
+  "name": "VxV-UI",
+  "tree": {
+    "$className": "ReplicatedStorage",
+    "VxV": {
+      "$path": "src"
+    }
+  }
+}

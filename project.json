@@ -1,0 +1,8 @@
+{
+  "name": "VxV UI Framework",
+  "version": "0.1.0",
+  "language": "Luau",
+  "entry": "src/init.lua",
+  "platform": "Roblox Studio",
+  "build": "rojo build -o dist/VxV-UI.rbxm"
+}
