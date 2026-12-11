@@ -1,41 +1,64 @@
--- VxV.lol quick UI test
--- Run only after dist/VxV.lua is published to the repository.
+-- VxV.lol animated UI demo
 local url = "https://raw.githubusercontent.com/WacxScripts/VxV.lol.Ui/main/dist/VxV.lua"
-local source = game:HttpGet(url)
-local VxV = loadstring(source)()
+local VxV = loadstring(game:HttpGet(url))()
 
 local Window = VxV:CreateWindow({
     Title = "VxV.lol",
+    Subtitle = "ANIMATED UI FRAMEWORK",
     ToggleKey = Enum.KeyCode.RightShift,
 })
 
-local Main = Window:CreateTab({Name = "Main"})
-Main:CreateSection("UI test")
+local Main = Window:CreateTab({Name = "Main", Icon = "⌂"})
+Main:CreateSection("Welcome")
 Main:CreateParagraph({
-    Title = "It works?",
-    Content = "Try the close button, mobile menu button, or RightShift on PC.",
+    Title = "VxV.lol UI",
+    Content = "Smooth transitions, draggable window, animated controls and a clean dark interface.",
 })
 Main:CreateButton({
-    Name = "Test button",
+    Name = "Show notification",
+    Description = "Test the notification animation.",
     Callback = function()
-        print("[VxV] Button clicked")
+        Window:Notify({
+            Title = "VxV.lol",
+            Content = "Your interface is running smoothly.",
+            Duration = 3,
+        })
     end,
 })
 Main:CreateToggle({
-    Name = "Test toggle",
-    Default = false,
+    Name = "Animated toggle",
+    Description = "Switch this setting on or off.",
+    Default = true,
     Callback = function(value)
         print("[VxV] Toggle:", value)
     end,
 })
 Main:CreateSlider({
-    Name = "Test slider",
+    Name = "Slider",
     Min = 0,
     Max = 100,
-    Default = 50,
+    Default = 45,
     Callback = function(value)
         print("[VxV] Slider:", value)
     end,
 })
 
-print("[VxV] UI demo loaded")
+local Settings = Window:CreateTab({Name = "Settings", Icon = "⚙"})
+Settings:CreateSection("Controls")
+Settings:CreateDropdown({
+    Name = "Choose mode",
+    Options = {"Default", "Performance", "Minimal"},
+    Default = "Default",
+    Callback = function(value)
+        print("[VxV] Mode:", value)
+    end,
+})
+Settings:CreateInput({
+    Name = "Nickname",
+    Placeholder = "Enter a nickname...",
+    Callback = function(value)
+        print("[VxV] Nickname:", value)
+    end,
+})
+
+print("[VxV] Animated demo loaded")
