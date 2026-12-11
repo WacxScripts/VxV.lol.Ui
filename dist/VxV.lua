@@ -127,6 +127,7 @@ function VxV:CreateWindow(options)
 
     local top = make("Frame", {
         Name = "Topbar",
+        Active = true,
         Size = UDim2.new(1, 0, 0, 62),
         BackgroundColor3 = C.panel,
         BorderSizePixel = 0,
@@ -352,7 +353,7 @@ function VxV:CreateWindow(options)
         end
     end)
     table.insert(window._connections, UIS.InputChanged:Connect(function(input)
-        if dragging and (input == dragInput or input.UserInputType == Enum.UserInputType.Touch) then
+        if dragging and (input == dragInput or input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseMovement) then
             local delta = input.Position - dragStart
             shadow.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
         end
