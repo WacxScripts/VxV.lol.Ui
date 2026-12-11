@@ -173,6 +173,38 @@ function VxV:CreateWindow(options)
     close.MouseEnter:Connect(function() play(close, {BackgroundColor3 = Color3.fromRGB(75, 32, 36)}, 0.15) end)
     close.MouseLeave:Connect(function() play(close, {BackgroundColor3 = C.panel3}, 0.15) end)
 
+    local minimize = make("TextButton", {
+        Name = "Minimize",
+        AnchorPoint = Vector2.new(1, 0.5),
+        Position = UDim2.new(1, -55, 0.5, 0),
+        Size = UDim2.fromOffset(32, 32),
+        BackgroundColor3 = C.panel3,
+        BorderSizePixel = 0,
+        Text = "—",
+        TextColor3 = C.text,
+        Font = Enum.Font.GothamBold,
+        TextSize = 17,
+        AutoButtonColor = false,
+    }, top)
+    round(minimize, 9)
+
+    local compact = make("TextButton", {
+        Name = "VxVCompactBar",
+        AnchorPoint = Vector2.new(0.5, 0),
+        Position = UDim2.new(0.5, 0, 0, -58),
+        Size = UDim2.new(0, 220, 0, 38),
+        BackgroundColor3 = C.panel,
+        BorderSizePixel = 0,
+        Text = "◆   VxV.lol     •     TAP TO RESTORE",
+        TextColor3 = C.text,
+        Font = Enum.Font.GothamSemibold,
+        TextSize = 10,
+        AutoButtonColor = false,
+        Visible = false,
+    }, gui)
+    round(compact, 11)
+    outline(compact, C.line, 0.05, 1)
+
     local body = make("Frame", {
         Position = UDim2.fromOffset(0, 63),
         Size = UDim2.new(1, 0, 1, -63),
@@ -263,7 +295,34 @@ function VxV:CreateWindow(options)
         setVisible(false)
         safeCallback(options.OnClose)
     end
-    window.Minimize = window.Close
+    window.Minimize = function()
+        if window._destroyed or not window.Visible then return end
+        window.Visible = false
+        play(scale, {Scale = 0.88}, 0.18, Enum.EasingStyle.Quart, Enum.EasingDirection.In)
+        play(shadow, {Position = UDim2.new(0.5, 0, 0, -30)}, 0.22, Enum.EasingStyle.Quart, Enum.EasingDirection.In)
+        task.delay(0.2, function()
+            if window._destroyed or window.Visible then return end
+            shadow.Visible = false
+            shadow.Position = UDim2.fromScale(0.5, 0.5)
+            compact.Visible = true
+            compact.Position = UDim2.new(0.5, 0, 0, -58)
+            play(compact, {Position = UDim2.new(0.5, 0, 0, 12)}, 0.28, Enum.EasingStyle.Back)
+        end)
+    end
+    local function restoreFromCompact()
+        if window._destroyed then return end
+        window.Visible = true
+        play(compact, {Position = UDim2.new(0.5, 0, 0, -58)}, 0.16)
+        task.delay(0.16, function()
+            if compact.Parent then compact.Visible = false end
+            shadow.Visible = true
+            shadow.Position = UDim2.fromScale(0.5, 0.5)
+            scale.Scale = 0.92
+            play(scale, {Scale = 1}, 0.25, Enum.EasingStyle.Back)
+        end)
+    end
+    compact.Activated:Connect(restoreFromCompact)
+    minimize.Activated:Connect(window.Minimize)
     window.Destroy = function()
         if window._destroyed then return end
         window._destroyed = true
@@ -631,6 +690,44 @@ function VxV:CreateWindow(options)
                 choice.MouseEnter:Connect(function() play(choice, {BackgroundColor3 = C.panel3}, 0.1) end)
                 choice.MouseLeave:Connect(function() play(choice, {BackgroundColor3 = C.panel}, 0.1) end)
             end
+        end
+
+        function tab:CreateKeybind(o)
+            o = o or {}
+            local current = o.Default or options.ToggleKey or Enum.KeyCode.RightShift
+            local waiting = false
+            local card = row(self.Page, 52)
+            addLabel(card, o.Name or "Menu key", "Click the key field, then press any keyboard key.")
+            local keyButton = make("TextButton", {
+                AnchorPoint = Vector2.new(1, 0.5),
+                Position = UDim2.new(1, -10, 0.5, 0),
+                Size = UDim2.fromOffset(112, 30),
+                BackgroundColor3 = C.panel3,
+                BorderSizePixel = 0,
+                Text = current.Name,
+                TextColor3 = C.white,
+                Font = Enum.Font.GothamSemibold,
+                TextSize = 10,
+                AutoButtonColor = false,
+            }, card)
+            round(keyButton, 7)
+            keyButton.Activated:Connect(function()
+                waiting = true
+                keyButton.Text = "PRESS A KEY..."
+            end)
+            local connection
+            connection = UIS.InputBegan:Connect(function(input, processed)
+                if waiting and input.UserInputType == Enum.UserInputType.Keyboard then
+                    current = input.KeyCode
+                    waiting = false
+                    keyButton.Text = current.Name
+                    options.ToggleKey = current
+                    safeCallback(o.Callback, current)
+                elseif not waiting and not processed and input.UserInputType == Enum.UserInputType.Keyboard and input.KeyCode == current then
+                    window.Toggle()
+                end
+            end)
+            table.insert(window._connections, connection)
         end
 
         function tab:CreateInput(o)
