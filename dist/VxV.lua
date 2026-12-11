@@ -135,13 +135,6 @@ function VxV:CreateWindow(options)
     }, root)
     round(top, 14)
     make("Frame", {
-        Name = "TopbarBottomFill",
-        Position = UDim2.new(0, 0, 1, -15),
-        Size = UDim2.new(1, 0, 0, 15),
-        BackgroundColor3 = C.panel,
-        BorderSizePixel = 0,
-    }, top)
-    make("Frame", {
         Position = UDim2.new(0, 0, 1, -1),
         Size = UDim2.new(1, 0, 0, 1),
         BackgroundColor3 = C.line,
@@ -231,7 +224,7 @@ function VxV:CreateWindow(options)
         BackgroundTransparency = 1,
     }, root)
 
-    local sidebarWidth = touchMode and 118 or 166
+    local sidebarWidth = touchMode and 136 or 184
     local sidebar = make("Frame", {
         Size = UDim2.new(0, sidebarWidth, 1, 0),
         BackgroundColor3 = C.panel,
@@ -483,17 +476,20 @@ function VxV:CreateWindow(options)
         }, tabList)
         round(tab.Button, 9)
         local iconLabel = text(tab.Button, tabOptions.Icon or "•", 13, C.muted, Enum.Font.GothamBold)
-        iconLabel.Position = UDim2.fromOffset(11, 0)
-        iconLabel.Size = UDim2.fromOffset(18, 40)
+        iconLabel.Position = UDim2.fromOffset(12, 0)
+        iconLabel.Size = UDim2.fromOffset(24, 40)
         iconLabel.TextXAlignment = Enum.TextXAlignment.Center
+        iconLabel.ZIndex = 3
         tab.IconLabel = iconLabel
         local nameLabel = text(tab.Button, tab.Name, 11, C.muted, Enum.Font.GothamSemibold)
-        nameLabel.Position = UDim2.fromOffset(36, 0)
-        nameLabel.Size = UDim2.new(1, -42, 1, 0)
+        nameLabel.Position = UDim2.fromOffset(46, 0)
+        nameLabel.Size = UDim2.new(1, -54, 1, 0)
+        nameLabel.ZIndex = 3
         tab.NameLabel = nameLabel
         tab.Indicator = make("Frame", {
             Position = UDim2.new(0, 0, 0.22, 0),
             Size = UDim2.new(0, 3, 0.56, 0),
+            ZIndex = 2,
             BackgroundColor3 = C.white,
             BackgroundTransparency = 1,
             BorderSizePixel = 0,
