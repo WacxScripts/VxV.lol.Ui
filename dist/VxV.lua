@@ -485,8 +485,9 @@ function VxV:CreateWindow(options)
             if self.Destroyed then return end
             shell.Visible=false
             compact.Visible=true
-            compact.Position=UDim2.new(0.5,0,0,-55)
-            tween(compact,0.28,{Position=UDim2.new(0.5,0,0,14)},Enum.EasingStyle.Back)
+            local targetPosition = touch and UDim2.new(1,-126,0,14) or UDim2.new(0.5,0,0,14)
+            compact.Position = touch and UDim2.new(1,-126,0,-55) or UDim2.new(0.5,0,0,-55)
+            tween(compact,0.28,{Position=targetPosition},Enum.EasingStyle.Back)
         end)
     end
     function window:Restore()
@@ -505,7 +506,8 @@ function VxV:CreateWindow(options)
         safeDestroy(gui)
     end
 
-    local compact=button(gui,"VxV_Compact",UDim2.fromOffset(112,38),UDim2.new(0.5,-56,0,-55))
+    local compactStart = touch and UDim2.new(1,-126,0,-55) or UDim2.new(0.5,-56,0,-55)
+    local compact=button(gui,"VxV_Compact",UDim2.fromOffset(112,38),compactStart)
     compact.Visible=false; compact.BackgroundColor3=THEME.Surface; compact.ZIndex=50
     stroke(compact,THEME.Stroke,0.05)
     local compactText=label(compact,"VxV.lol  +",11,THEME.Text,Enum.Font.GothamBold)
