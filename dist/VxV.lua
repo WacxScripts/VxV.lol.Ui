@@ -723,8 +723,6 @@ function VxV:CreateWindow(options)
                     keyButton.Text = current.Name
                     options.ToggleKey = current
                     safeCallback(o.Callback, current)
-                elseif not waiting and not processed and input.UserInputType == Enum.UserInputType.Keyboard and input.KeyCode == current then
-                    window.Toggle()
                 end
             end)
             table.insert(window._connections, connection)
