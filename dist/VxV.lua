@@ -464,9 +464,6 @@ function VxV:CreateWindow(options)
                 safeCallback(o.Callback)
             end
             action.Activated:Connect(click)
-            card.InputBegan:Connect(function(input)
-                if input.UserInputType == Enum.UserInputType.MouseButton1 then click() end
-            end)
             card.MouseEnter:Connect(function() play(card, {BackgroundColor3 = C.panel3}, 0.12) end)
             card.MouseLeave:Connect(function() play(card, {BackgroundColor3 = C.panel2}, 0.12) end)
         end
