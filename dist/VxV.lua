@@ -296,30 +296,34 @@ function VxV:CreateWindow(options)
         setVisible(false)
         safeCallback(options.OnClose)
     end
+    local minimized = false
     window.Minimize = function()
-        if window._destroyed or not window.Visible then return end
+        if window._destroyed or not window.Visible or minimized then return end
+        minimized = true
         window.Visible = false
-        play(scale, {Scale = 0.88}, 0.18, Enum.EasingStyle.Quart, Enum.EasingDirection.In)
-        play(shadow, {Position = UDim2.new(0.5, 0, 0, -30)}, 0.22, Enum.EasingStyle.Quart, Enum.EasingDirection.In)
-        task.delay(0.2, function()
-            if window._destroyed or window.Visible then return end
+        -- Shrink the content from the bottom toward the header.
+        play(body, {Size = UDim2.new(1, 0, 0, 0)}, 0.24, Enum.EasingStyle.Quart, Enum.EasingDirection.In)
+        play(shadow, {Size = UDim2.new(shadow.Size.X.Scale, shadow.Size.X.Offset, 0, 62)}, 0.24, Enum.EasingStyle.Quart, Enum.EasingDirection.In)
+        task.delay(0.25, function()
+            if window._destroyed or not minimized then return end
             shadow.Visible = false
-            shadow.Position = UDim2.fromScale(0.5, 0.5)
             compact.Visible = true
             compact.Position = UDim2.new(0.5, 0, 0, -58)
-            play(compact, {Position = UDim2.new(0.5, 0, 0, 12)}, 0.28, Enum.EasingStyle.Back)
+            play(compact, {Position = UDim2.new(0.5, 0, 0, 12)}, 0.25, Enum.EasingStyle.Quart)
         end)
     end
     local function restoreFromCompact()
         if window._destroyed then return end
-        window.Visible = true
+        minimized = false
         play(compact, {Position = UDim2.new(0.5, 0, 0, -58)}, 0.16)
         task.delay(0.16, function()
             if compact.Parent then compact.Visible = false end
             shadow.Visible = true
+            shadow.Size = touchMode and UDim2.new(0.92, 0, 0, 440) or (options.Size or UDim2.fromOffset(650, 440))
+            body.Size = UDim2.new(1, 0, 1, -63)
             shadow.Position = UDim2.fromScale(0.5, 0.5)
-            scale.Scale = 0.92
-            play(scale, {Scale = 1}, 0.25, Enum.EasingStyle.Back)
+            scale.Scale = 0.94
+            play(scale, {Scale = 1}, 0.24, Enum.EasingStyle.Back)
         end)
     end
     compact.Activated:Connect(restoreFromCompact)
