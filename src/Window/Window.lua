@@ -74,19 +74,19 @@ function Window.new(options)
     subtitle.Position = UDim2.fromOffset(19, 31)
     subtitle.Size = UDim2.new(1, -120, 0, 15)
 
-    self.MinimizeButton = Factory.new("TextButton", {
-        Name = "Minimize",
-        Text = "—",
+    self.CloseButton = Factory.new("TextButton", {
+        Name = "CloseButton",
+        Text = "×",
         Font = Enum.Font.GothamBold,
-        TextSize = 18,
-        TextColor3 = Theme.Text,
-        BackgroundColor3 = Theme.SurfaceElevated,
-        Size = UDim2.fromOffset(30, 30),
-        Position = UDim2.new(1, -46, 0, 14),
+        TextSize = 23,
+        TextColor3 = Color3.fromRGB(255, 255, 255),
+        BackgroundColor3 = Color3.fromRGB(0, 0, 0),
+        Size = UDim2.fromOffset(32, 32),
+        Position = UDim2.new(1, -44, 0, 13),
         BorderSizePixel = 0,
-        AutoButtonColor = false,
+        AutoButtonColor = true,
     }, self.Topbar)
-    Factory.corner(self.MinimizeButton, Theme.SmallRadius)
+    Factory.corner(self.CloseButton, UDim.new(0, 7))
 
     self.Sidebar = Factory.new("Frame", {
         Name = "Sidebar",
@@ -123,25 +123,25 @@ function Window.new(options)
     end
 
     self.MobileLauncher = Factory.new("TextButton", {
-        Name = "VxVLauncher",
-        Text = "V",
-        Font = Enum.Font.GothamBlack,
-        TextSize = 17,
-        TextColor3 = Theme.Text,
-        BackgroundColor3 = Theme.SurfaceElevated,
+        Name = "VxVMenuButton",
+        Text = "≡",
+        Font = Enum.Font.GothamBold,
+        TextSize = 25,
+        TextColor3 = Color3.fromRGB(255, 255, 255),
+        BackgroundColor3 = Color3.fromRGB(0, 0, 0),
         BorderSizePixel = 0,
-        Size = UDim2.fromOffset(44, 44),
-        Position = UDim2.new(1, -58, 0, 14),
+        Size = UDim2.fromOffset(42, 42),
+        Position = UDim2.new(1, -56, 0, 14),
         AnchorPoint = Vector2.new(0, 0),
         Visible = false,
-        AutoButtonColor = false,
+        AutoButtonColor = true,
     }, self.Gui)
-    Factory.corner(self.MobileLauncher, UDim.new(1, 0))
-    Factory.stroke(self.MobileLauncher, Theme.BorderBright, 0.2, 1)
+    Factory.corner(self.MobileLauncher, UDim.new(0, 9))
+    Factory.stroke(self.MobileLauncher, Color3.fromRGB(55, 55, 55), 0.15, 1)
 
     Drag.attach(self.Topbar, self.Root)
-    self.Janitor:Add(self.MinimizeButton.Activated:Connect(function()
-        self:Minimize()
+    self.Janitor:Add(self.CloseButton.Activated:Connect(function()
+        self:Close()
     end))
     self.Janitor:Add(self.MobileLauncher.Activated:Connect(function()
         self:Toggle()
@@ -150,7 +150,7 @@ function Window.new(options)
     if self.Mode == "Desktop" then
         self.Janitor:Add(UserInputService.InputBegan:Connect(function(input, processed)
             if processed then return end
-            if input.KeyCode == (options.ToggleKey or Enum.KeyCode.RightControl) then
+            if input.KeyCode == (options.ToggleKey or Enum.KeyCode.RightShift) then
                 self:Toggle()
             end
         end))
@@ -176,8 +176,8 @@ end
 function Window:Open()
     if self.Visible then return end
     self.Visible = true
-    self.Root.Visible = true
     self.MobileLauncher.Visible = false
+    self.Root.Visible = true
     Transitions.open(self.Root, self.Scale)
 end
 
@@ -185,7 +185,7 @@ function Window:Close()
     if not self.Visible then return end
     self.Visible = false
     Transitions.close(self.Root, self.Scale)
-    self.MobileLauncher.Visible = self.Mode == "Mobile"
+    self.MobileLauncher.Visible = true
 end
 
 function Window:Minimize()
