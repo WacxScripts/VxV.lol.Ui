@@ -121,7 +121,7 @@ function VxV:CreateWindow(options)
     outline(root, C.line, 0.05, 1)
     local scale = make("UIScale", {Scale = 1}, root)
     make("UISizeConstraint", {
-        MinSize = Vector2.new(300, 300),
+        MinSize = Vector2.new(300, 62),
         MaxSize = Vector2.new(850, 650),
     }, shadow)
 
@@ -137,6 +137,16 @@ function VxV:CreateWindow(options)
         Size = UDim2.new(1, 0, 0, 1),
         BackgroundColor3 = C.line,
         BorderSizePixel = 0,
+    }, top)
+
+    local dragArea = make("TextButton", {
+        Name = "DragArea",
+        Position = UDim2.fromOffset(0, 0),
+        Size = UDim2.new(1, -100, 1, 0),
+        BackgroundTransparency = 1,
+        Text = "",
+        AutoButtonColor = false,
+        ZIndex = 1,
     }, top)
 
     local logo = make("Frame", {
@@ -341,7 +351,7 @@ function VxV:CreateWindow(options)
 
     -- Drag the window from its header.
     local dragging, dragInput, dragStart, startPos
-    top.InputBegan:Connect(function(input)
+    dragArea.InputBegan:Connect(function(input)
         if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
             dragging = true
             dragStart = input.Position
@@ -351,7 +361,7 @@ function VxV:CreateWindow(options)
             end)
         end
     end)
-    top.InputChanged:Connect(function(input)
+    dragArea.InputChanged:Connect(function(input)
         if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
             dragInput = input
         end
