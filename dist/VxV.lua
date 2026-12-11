@@ -422,8 +422,13 @@ function VxV:CreateWindow(options)
             local selected = item == tab
             play(item.Button, {
                 BackgroundColor3 = selected and C.panel3 or C.panel,
-                TextColor3 = selected and C.white or C.muted,
             }, 0.16)
+            if item.IconLabel then
+                play(item.IconLabel, {TextColor3 = selected and C.white or C.muted}, 0.16)
+            end
+            if item.NameLabel then
+                play(item.NameLabel, {TextColor3 = selected and C.white or C.muted}, 0.16)
+            end
             if item.Indicator then
                 play(item.Indicator, {BackgroundTransparency = selected and 0 or 1}, 0.16)
             end
@@ -481,9 +486,11 @@ function VxV:CreateWindow(options)
         iconLabel.Position = UDim2.fromOffset(11, 0)
         iconLabel.Size = UDim2.fromOffset(18, 40)
         iconLabel.TextXAlignment = Enum.TextXAlignment.Center
+        tab.IconLabel = iconLabel
         local nameLabel = text(tab.Button, tab.Name, 11, C.muted, Enum.Font.GothamSemibold)
         nameLabel.Position = UDim2.fromOffset(36, 0)
         nameLabel.Size = UDim2.new(1, -42, 1, 0)
+        tab.NameLabel = nameLabel
         tab.Indicator = make("Frame", {
             Position = UDim2.new(0, 0, 0.22, 0),
             Size = UDim2.new(0, 3, 0.56, 0),
