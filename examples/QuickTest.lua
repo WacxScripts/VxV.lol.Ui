@@ -1,43 +1,45 @@
--- VxV.lol animated UI demo
+-- VxV.lol UI - full visible demo
+-- IMPORTANT: loading the library alone does not create a window.
 local url = "https://raw.githubusercontent.com/WacxScripts/VxV.lol.Ui/main/dist/VxV.lua"
-local VxV = loadstring(game:HttpGet(url))()
+local source = game:HttpGet(url)
+local VxV = loadstring(source)()
 
 local Window = VxV:CreateWindow({
     Title = "VxV.lol",
-    Subtitle = "ANIMATED UI FRAMEWORK",
+    Subtitle = "DARK UI • DEMO",
     ToggleKey = Enum.KeyCode.RightShift,
 })
 
-local Main = Window:CreateTab({Name = "Main", Icon = "⌂"})
-Main:CreateSection("Welcome")
-Main:CreateParagraph({
-    Title = "VxV.lol UI",
-    Content = "Smooth transitions, draggable window, animated controls and a clean dark interface.",
+local Home = Window:CreateTab({Name = "Home", Icon = "◆"})
+Home:CreateSection("Welcome")
+Home:CreateParagraph({
+    Title = "VxV.lol interface",
+    Content = "Animated dark interface demo. Use the top dash to minimize into a compact bar. Tap the bar to restore.",
 })
-Main:CreateButton({
-    Name = "Show notification",
-    Description = "Test the notification animation.",
+Home:CreateButton({
+    Name = "Test notification",
+    Description = "Plays the notification entrance animation.",
     Callback = function()
         Window:Notify({
             Title = "VxV.lol",
-            Content = "Your interface is running smoothly.",
+            Content = "The interface is alive.",
             Duration = 3,
         })
     end,
 })
-Main:CreateToggle({
-    Name = "Animated toggle",
-    Description = "Switch this setting on or off.",
+Home:CreateToggle({
+    Name = "Example toggle",
+    Description = "A visual toggle test.",
     Default = true,
     Callback = function(value)
         print("[VxV] Toggle:", value)
     end,
 })
-Main:CreateSlider({
-    Name = "Slider",
+Home:CreateSlider({
+    Name = "Example slider",
     Min = 0,
     Max = 100,
-    Default = 45,
+    Default = 42,
     Callback = function(value)
         print("[VxV] Slider:", value)
     end,
@@ -45,20 +47,22 @@ Main:CreateSlider({
 
 local Settings = Window:CreateTab({Name = "Settings", Icon = "⚙"})
 Settings:CreateSection("Controls")
-Settings:CreateDropdown({
-    Name = "Choose mode",
-    Options = {"Default", "Performance", "Minimal"},
-    Default = "Default",
-    Callback = function(value)
-        print("[VxV] Mode:", value)
+Settings:CreateKeybind({
+    Name = "Menu key",
+    Default = Enum.KeyCode.RightShift,
+    Callback = function(key)
+        print("[VxV] Menu key changed to:", key.Name)
     end,
 })
-Settings:CreateInput({
-    Name = "Nickname",
-    Placeholder = "Enter a nickname...",
-    Callback = function(value)
-        print("[VxV] Nickname:", value)
-    end,
+Settings:CreateParagraph({
+    Title = "Window controls",
+    Content = "Top dash = minimize to compact bar. X = close. The compact bar at the top restores the window.",
 })
 
-print("[VxV] Animated demo loaded")
+Window:Notify({
+    Title = "VxV.lol",
+    Content = "Demo loaded successfully.",
+    Duration = 4,
+})
+
+print("[VxV] Demo window created")
